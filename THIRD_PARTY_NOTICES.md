@@ -38,6 +38,12 @@ Bibliothèques Python (installées par `pip`, incluses dans l'exe par PyInstalle
 | PyInstaller (outil de compilation) | PyInstaller Development Team | GPL-2.0-or-later avec exception pour les programmes produits |
 | Inno Setup (outil d'installation) | Jordan Russell / Martijn Laan | Inno Setup License |
 
+### Polices de caractères (`photo_chooser/static/fonts/`)
+
+37 familles de polices libres de Google Fonts (Playfair Display, Montserrat, Great Vibes, Bebas Neue, Caveat…), sous-ensemble latin,
+sous licence **SIL Open Font License 1.1** (`LICENSES/OFL-1.1.txt`) : utilisation, modification et redistribution libres, y compris
+dans des albums imprimés. Chaque police appartient à ses auteurs. Liste complète : `photo_chooser/static/fonts/LICENSES.md`.
+
 Logiciel externe, **non fourni** : FFmpeg (utilisé s'il est installé sur l'ordinateur, pour les montages vidéo) — LGPL/GPL, https://ffmpeg.org.
 
 ### Modèles d'IA et données

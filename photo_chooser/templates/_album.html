@@ -19,133 +19,157 @@
     </div>
   </section>
 
-  <!-- ── editor ── -->
+  <!-- ── editor: tools on the left, the page in the middle, every page along the bottom ── -->
   <section id="al-editor" class="al-view">
     <header class="al-top">
-      <button class="btn btn-ghost" id="al-back" title="Tous les albums">←</button>
-      <input id="al-name" class="al-name" spellcheck="false" title="Nom de l'album"/>
+      <button class="btn btn-ghost" id="al-back" title="Revenir à la liste des albums">‹ Mes albums</button>
+      <input id="al-name" class="al-name" spellcheck="false" title="Cliquez pour renommer l'album"/>
       <span class="al-save" id="al-save"></span>
+      <div class="al-top-mid">
+        <button class="al-ico-btn" id="al-undo" title="Annuler (Ctrl+Z)">↶</button>
+        <button class="al-ico-btn" id="al-redo" title="Rétablir (Ctrl+Y)">↷</button>
+      </div>
       <div class="al-top-actions">
-        <select id="al-format" class="filter-input" title="Format des pages"></select>
-        <button class="btn btn-ghost" id="al-undo" title="Annuler (Ctrl+Z)">↶</button>
-        <button class="btn btn-ghost" id="al-redo" title="Rétablir (Ctrl+Y)">↷</button>
-        <button class="btn btn-outline" id="al-regen" title="Refaire toute la mise en page automatiquement">✦ Refaire en automatique</button>
-        <button class="btn btn-outline" id="al-preview" title="Feuilleter l'album">▶ Aperçu</button>
+        <select id="al-format" class="filter-input" title="Format du livre"></select>
+        <div class="seg" id="al-view" title="Une page à la fois, ou le livre ouvert">
+          <button data-v="single">Page</button>
+          <button data-v="spread">Livre ouvert</button>
+        </div>
+        <button class="btn btn-outline" id="al-preview" title="Feuilleter l'album en grand">▶ Feuilleter</button>
         <button class="btn btn-primary" id="al-export">⬇ Exporter / imprimer</button>
       </div>
     </header>
 
     <div class="al-body">
-      <aside class="al-pages" id="al-pages"></aside>
+      <nav class="al-rail" id="al-rail"></nav>
 
-      <div class="al-center">
-        <div class="al-stage" id="al-stage"><div id="al-canvas"></div></div>
-        <div class="al-pagebar">
-          <div class="seg" id="al-view" title="Une page à la fois, ou le livre ouvert (deux pages côte à côte)">
-            <button data-v="single">▯ Page</button>
-            <button data-v="spread">▯▯ Livre</button>
+      <aside class="al-drawer" id="al-drawer">
+        <div class="al-drawer-head">
+          <h3 id="al-drawer-title"></h3>
+          <button class="al-ico-btn" id="al-drawer-close" title="Replier le panneau">«</button>
+        </div>
+        <div class="al-drawer-body">
+          <div class="al-tool" data-tool="modeles">
+            <p class="al-tip">Un modèle habille tout l'album en un clic : couleurs, polices, cadres et stickers. Vos photos et vos textes restent à leur place.</p>
+            <div class="al-mythemes" id="al-mythemes"></div>
+            <div id="al-themes"></div>
+            <button class="btn btn-outline w-full" id="al-regen" style="margin-top:14px">✦ Refaire toute la mise en page automatiquement</button>
+            <div class="section-label">Partager et importer</div>
+            <p class="al-tip">Enregistrez le style et les pages de cet album dans un fichier à envoyer, ou ajoutez les pages d'un modèle (Canva en PowerPoint, SVG, Photo Studio).</p>
+            <div class="al-btnrow">
+              <button class="btn btn-outline" id="al-tpl-export" title="Fichier .psmodele : style, fonds, mises en page, textes et stickers (sans vos photos)">⬇ Partager ce modèle</button>
+              <button class="btn btn-outline" id="al-tpl-import" title="PowerPoint (.pptx), SVG ou modèle Photo Studio (.psmodele)">⬆ Importer</button>
+            </div>
+            <input type="file" id="al-tpl-file" accept=".pptx,.svg,.psmodele,.json" hidden/>
           </div>
-          <span class="sel-sep"></span>
-          <button class="btn btn-ghost" id="al-prev" title="Page précédente">‹</button>
-          <span id="al-pos">1 / 1</span>
-          <button class="btn btn-ghost" id="al-next" title="Page suivante">›</button>
-          <span class="sel-sep"></span>
-          <button class="btn btn-ghost" id="al-up" title="Déplacer la page vers le début">↑</button>
-          <button class="btn btn-ghost" id="al-down" title="Déplacer la page vers la fin">↓</button>
-          <div class="menu" id="al-add-menu">
-            <button class="btn btn-outline" id="al-add">+ Page</button>
-            <div class="menu-pop up">
-              <button data-add="photos">🖼 Page de photos</button>
-              <button data-add="chapter">📑 Page de chapitre</button>
-              <button data-add="text">✎ Page de texte</button>
+          <div class="al-tool" data-tool="mises"><div id="al-layouts"></div></div>
+          <div class="al-tool" data-tool="photos">
+            <div class="seg al-seg-full" id="al-tray-seg">
+              <button data-v="unused" class="active">À placer</button>
+              <button data-v="liked">Likées</button>
+              <button data-v="all">Tout le projet</button>
+            </div>
+            <div class="al-photo-actions" id="al-photo-actions"></div>
+            <p class="al-tip" id="al-tray-info"></p>
+            <div class="al-photo-grid" id="al-tray-list"></div>
+          </div>
+          <div class="al-tool" data-tool="texte"><div id="al-texts"></div></div>
+          <div class="al-tool" data-tool="stickers">
+            <div id="al-decor-panel" style="display:none"></div>
+            <div class="section-label">Stickers voyage</div>
+            <p class="al-tip">Cliquez pour en poser un, ou glissez-le où vous voulez sur la page. Ils prennent les couleurs du modèle.</p>
+            <div class="al-stk-grid" id="al-stk-grid"></div>
+            <div class="al-btnrow" style="margin-top:14px">
+              <button class="btn btn-outline" id="al-more-icons" title="Des milliers d'icônes gratuites (connexion Internet nécessaire)">🔎 Plus d'icônes</button>
+              <button class="btn btn-outline" id="al-import-img" title="Un logo, un dessin, une image de votre ordinateur">⬆ Mon image</button>
             </div>
           </div>
-          <div class="menu" id="al-el-menu">
-            <button class="btn btn-outline" id="al-el-add">+ Élément</button>
-            <div class="menu-pop up">
-              <button data-el="frame">🖼 Cadre photo</button>
-              <button data-el="text">T Texte libre</button>
-              <button data-el="icon">★ Pictogramme / logo…</button>
-              <button data-el="image">◈ Image depuis un fichier…</button>
-            </div>
-          </div>
-          <button class="btn btn-ghost btn-toggle" id="al-safe" title="Afficher la zone de sécurité d'impression (10 mm) : gardez-y les textes et les logos">▢ Zone sûre</button>
-          <input type="file" id="al-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden/>
-          <button class="btn btn-danger" id="al-del" title="Supprimer cette page (les photos restent disponibles)">🗑</button>
-        </div>
-      </div>
-
-      <aside class="al-side">
-        <div class="seg al-side-tabs" id="al-side-tabs">
-          <button data-v="page" class="active">Page</button>
-          <button data-v="style">Style</button>
-        </div>
-
-        <div class="al-side-body" data-tab="page">
-          <div class="al-panel" id="al-props" style="display:none"></div>
-          <div class="al-panel" id="al-layout-panel">
-            <div class="section-label">Photos seules</div>
-            <div class="al-layouts" id="al-layouts"></div>
-            <div class="section-label" style="margin-top:14px">Photos et texte</div>
-            <div class="al-layouts" id="al-layouts-text"></div>
-          </div>
-          <div class="al-panel">
-            <p class="al-hint">Cliquez sur un élément pour le sélectionner : poignées aux coins pour le redimensionner, pastille ✥ pour le déplacer. Dans une photo sélectionnée : glisser pour recadrer, molette pour zoomer. Double-clic sur un cadre : choisir une photo. En vue Livre, glissez une photo (ou son cadre par la pastille ✥) sur un cadre de l'autre page pour l'y déplacer.</p>
-          </div>
-        </div>
-
-        <div class="al-side-body" data-tab="style" style="display:none">
-          <div class="al-panel">
-            <div class="section-label">Thème de départ</div>
-            <div class="al-themes" id="al-themes"></div>
-          </div>
-          <div class="al-panel">
-            <div class="section-label">Personnaliser</div>
-            <div class="al-custom" id="al-custom"></div>
-            <button class="btn btn-ghost" id="al-style-reset">↺ Revenir au thème</button>
-          </div>
-          <div class="al-panel">
-            <div class="section-label">Arrière-plan</div>
-            <div id="al-bg"></div>
+          <div class="al-tool" data-tool="fonds"><div id="al-bg" class="al-bg-panel"></div></div>
+          <div class="al-tool" data-tool="styles">
+            <div id="al-styles"></div>
+            <details class="al-adv">
+              <summary>Tous les réglages</summary>
+              <div class="al-custom" id="al-custom"></div>
+              <button class="btn btn-ghost" id="al-style-reset">↺ Revenir au modèle</button>
+            </details>
           </div>
         </div>
       </aside>
+
+      <div class="al-center">
+        <div class="al-ctx" id="al-ctx"></div>
+        <div class="al-stage" id="al-stage"><div id="al-canvas"></div></div>
+        <div class="al-coach" id="al-coach" style="display:none"></div>
+      </div>
     </div>
 
-    <div class="al-tray">
-      <div class="al-tray-head">
-        <div class="seg" id="al-tray-seg">
-          <button data-v="unused" class="active">Pas encore placées</button>
-          <button data-v="liked">Toutes les likées</button>
-          <button data-v="all">Tout le projet</button>
+    <footer class="al-strip-bar">
+      <button class="al-ico-btn" id="al-prev" title="Page précédente (←)">‹</button>
+      <span class="al-pos" id="al-pos"></span>
+      <button class="al-ico-btn" id="al-next" title="Page suivante (→)">›</button>
+      <div class="al-pages" id="al-pages"></div>
+      <div class="menu" id="al-add-menu">
+        <button class="btn btn-primary" id="al-add" title="Ajouter une page après la page affichée">＋ Ajouter une page</button>
+        <div class="menu-pop up al-add-pop">
+          <button data-add="photos">🖼 Page de photos</button>
+          <button data-add="chapter">📑 Page de chapitre</button>
+          <button data-add="text">✎ Page de texte</button>
         </div>
-        <span class="al-hint" id="al-tray-info"></span>
       </div>
-      <div class="al-tray-list" id="al-tray-list"></div>
-    </div>
+    </footer>
+    <input type="file" id="al-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden/>
   </section>
 
   <!-- ── new album / regenerate dialog ── -->
   <div class="modal-overlay" id="al-dialog" style="display:none">
-    <div class="modal-box al-dialog">
+    <div class="modal-box al-dialog al-newdlg">
       <h2 id="al-dlg-title">Nouvel album</h2>
       <div class="al-form" id="al-form">
-        <label>Projet<select id="al-f-project" class="filter-input"></select></label>
-        <label>Nom de l'album<input id="al-f-name" class="modal-input" autocomplete="off"/></label>
-        <label>Photos à utiliser
-          <select id="al-f-source" class="filter-input">
-            <option value="liked">Les photos likées (recommandé)</option>
-            <option value="all">Toutes les photos du projet</option>
+        <div class="al-form-row">
+          <label>Projet<select id="al-f-project" class="filter-input"></select></label>
+          <label>Nom de l'album<input id="al-f-name" class="modal-input" autocomplete="off"/></label>
+        </div>
+        <div class="al-f-mode" id="al-f-mode">
+          <button type="button" data-v="auto" class="active"><b>✦ Album automatique</b><span>Vos photos likées sont déjà placées : jours, chapitres, légendes. Il ne reste qu'à retoucher.</span></button>
+          <button type="button" data-v="empty"><b>▢ Album vide</b><span>Des pages avec des cadres vides, dans le modèle choisi : vous placez vous-même chaque photo.</span></button>
+          <button type="button" data-v="template"><b>⬆ Depuis un modèle</b><span>Un modèle Canva (téléchargé en PowerPoint), un fichier PowerPoint, SVG ou un modèle Photo Studio partagé.</span></button>
+        </div>
+        <div class="al-f-tplrow" id="al-f-tplrow" style="display:none">
+          <button type="button" class="btn btn-outline" id="al-f-tplpick">Choisir le fichier…</button>
+          <span id="al-f-tplname">Aucun fichier choisi</span>
+          <input type="file" id="al-f-tplfile" accept=".pptx,.svg,.psmodele,.json" hidden/>
+          <p class="al-tip">Dans Canva : ouvrez le modèle d'album, puis <b>Partager › Télécharger › Microsoft PowerPoint</b>. Les photos d'exemple deviennent des cadres vides, les textes restent modifiables.</p>
+        </div>
+        <label id="al-f-pages-row" style="display:none">Nombre de pages
+          <select id="al-f-pages" class="filter-input">
+            <option value="12">12 pages</option><option value="20">20 pages</option><option value="24" selected>24 pages</option>
+            <option value="30">30 pages</option><option value="40">40 pages</option>
           </select></label>
-        <label>Remplissage des pages
-          <select id="al-f-density" class="filter-input">
-            <option value="airy">Aéré (1 à 2 photos par page)</option>
-            <option value="normal" selected>Équilibré (2 à 3 photos par page)</option>
-            <option value="dense">Dense (3 à 4 photos par page)</option>
-          </select></label>
-        <label>Format<select id="al-f-format" class="filter-input"></select></label>
-        <label>Thème<select id="al-f-theme" class="filter-input"></select></label>
-        <label class="checkbox-label al-check"><input type="checkbox" id="al-f-deep" checked/> Analyser le contenu des photos (mer, montagne, village…) pour les légendes — plus long la première fois</label>
+        <div id="al-f-themewrap">
+        <label>Choisissez un modèle<span class="al-tip">vous pourrez en changer à tout moment</span></label>
+        <div class="al-f-cards" id="al-f-themecards"></div>
+        </div>
+        <label>Format du livre</label>
+        <div class="al-f-formats" id="al-f-formatcards"></div>
+        <details class="al-adv" id="al-f-autoopts">
+          <summary>Plus d'options</summary>
+          <div class="al-form-row">
+            <label>Photos à utiliser
+              <select id="al-f-source" class="filter-input">
+                <option value="liked">Les photos likées (recommandé)</option>
+                <option value="all">Toutes les photos du projet</option>
+              </select></label>
+            <label>Photos par page
+              <select id="al-f-density" class="filter-input">
+                <option value="airy">Peu (1 à 2)</option>
+                <option value="normal" selected>Équilibré (2 à 3)</option>
+                <option value="dense">Beaucoup (3 à 4)</option>
+              </select></label>
+          </div>
+          <label class="checkbox-label al-check"><input type="checkbox" id="al-f-deep" checked/> Analyser le contenu des photos (mer, montagne, village…) pour écrire les légendes</label>
+        </details>
+        <select id="al-f-format" hidden></select>
+        <select id="al-f-theme" hidden></select>
       </div>
       <div class="al-progress" id="al-progress" style="display:none">
         <p id="al-progress-text">Analyse des photos…</p>
@@ -153,7 +177,7 @@
       </div>
       <div class="modal-actions" id="al-dlg-actions">
         <button class="btn btn-ghost" id="al-dlg-cancel">Annuler</button>
-        <button class="btn btn-primary" id="al-dlg-ok">✦ Créer automatiquement</button>
+        <button class="btn btn-primary" id="al-dlg-ok">✦ Créer mon album</button>
       </div>
     </div>
   </div>

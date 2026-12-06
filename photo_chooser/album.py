@@ -23,6 +23,8 @@ from pathlib import Path
 import numpy as np
 from flask import jsonify, request, abort
 
+import template_import
+
 # ── Page layouts: slots as [x, y, w, h] fractions of the page's photo area ────
 T = 1 / 3
 LAYOUTS = {
@@ -72,6 +74,18 @@ LAYOUTS = {
     "7":  {"slots": [[0, 0, 1, .5]] + [[c * T, .5 + r * .25, T, .25] for r in range(2) for c in range(3)], "manual": True},
     "8":  {"slots": [[c * .25, r * .5, .25, .5] for r in range(2) for c in range(4)], "manual": True},
     "9":  {"slots": [[c * T, r * T, T, T] for r in range(3) for c in range(3)], "manual": True},
+    "6b": {"slots": [[0, 0, .5, .55], [.5, 0, .5, .55], [0, .55, .25, .45], [.25, .55, .25, .45], [.5, .55, .25, .45], [.75, .55, .25, .45]], "manual": True},
+    "6c": {"slots": [[0, 0, .4, 1], [.4, 0, .3, .5], [.7, 0, .3, .5], [.4, .5, .2, .5], [.6, .5, .2, .5], [.8, .5, .2, .5]], "manual": True},
+    "7b": {"slots": [[0, 0, .5, 1]] + [[.5 + c * .25, r * T, .25, T] for r in range(3) for c in range(2)], "manual": True},
+    "7c": {"slots": [[0, 0, T, .5], [T, 0, T, .5], [2 * T, 0, T, .5], [0, .5, .25, .5], [.25, .5, .25, .5], [.5, .5, .25, .5], [.75, .5, .25, .5]], "manual": True},
+    "8b": {"slots": [[c * T, 0, T, .45] for c in range(3)] + [[c * .2, .45, .2, .55] for c in range(5)], "manual": True},
+    "8c": {"slots": [[0, 0, .5, .5]] + [[.5 + c * .25, 0, .25, .25] for c in range(2)] + [[.5 + c * .25, .25, .25, .25] for c in range(2)] +
+                    [[c * T, .5, T, .5] for c in range(3)], "manual": True},
+    "9b": {"slots": [[0, 0, .4, .4], [.4, 0, .3, .4], [.7, 0, .3, .4], [0, .4, .3, .3], [.3, .4, .4, .3], [.7, .4, .3, .3],
+                     [0, .7, .3, .3], [.3, .7, .3, .3], [.6, .7, .4, .3]], "manual": True},
+    "10": {"slots": [[c * .2, r * .5, .2, .5] for r in range(2) for c in range(5)], "manual": True},
+    "10b": {"slots": [[0, 0, .5, 1]] + [[.5 + c * T / 2, r * T, T / 2, T] for r in range(3) for c in range(3)], "manual": True},
+    "10c": {"slots": [[c * .25, 0, .25, .3] for c in range(4)] + [[0, .3, .5, .4], [.5, .3, .5, .4]] + [[c * .25, .7, .25, .3] for c in range(4)], "manual": True},
     "tt1": {"slots": [[0, .2, 1, .8]], "texts": [[0, 0, 1, .18]], "manual": True},
     "q1":  {"slots": [[.60, .18, .40, .64]], "texts": [[0, .15, .54, .70]], "manual": True},
     "tc2": {"slots": [[0, 0, .36, 1], [.64, 0, .36, 1]], "texts": [[.39, .15, .22, .70]], "manual": True},
@@ -105,7 +119,8 @@ PRINT_DPI = 300
 SAFE_MM = 10
 DENSITY = {"airy": {1: 0.0, 2: 0.05, 3: 0.5}, "normal": {1: 0.35, 2: 0.0, 3: 0.0, 4: 0.3},
            "dense": {2: 0.4, 3: 0.05, 4: 0.0}}
-THEMES = ["classique", "noir", "carnet", "minimal", "magazine", "voyage", "mer", "montagne", "foret", "coucher", "nuit",
+THEMES = ["classique", "mariage", "bebe", "famille", "anniv", "noel", "boheme", "botanique", "editorial", "bloc", "retro70",
+          "bestof", "plage", "hiver", "vintage", "douceur", "roadtrip", "carnetroute", "passeport", "summer", "aventure", "postcard", "citytrip", "noir", "carnet", "minimal", "magazine", "voyage", "mer", "montagne", "foret", "coucher", "nuit",
           "polaroid", "pastel", "retro", "tropical", "neige", "journal"]
 
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
@@ -397,6 +412,34 @@ def register(app, core):
         return out
 
     # ── routes ────────────────────────────────────────────────────────────
+    # ── the user's own themes (shared by all albums) ─────────────────────
+    THEMES_FILE = core._RUNTIME_DIR / "album_themes.json"
+
+    def user_themes():
+        try:
+            return json.loads(THEMES_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            return []
+
+    @app.route("/api/albums/user-themes", methods=["GET", "POST"])
+    def album_user_themes():
+        if request.method == "GET":
+            return jsonify(user_themes())
+        b = request.json or {}
+        t = {"id": uuid.uuid4().hex[:10], "name": str(b.get("name") or "Mon thème")[:40], "base": b.get("base") or "classique",
+             "style": b.get("style") or {}, "bg": b.get("bg") or None, "created": datetime.now().isoformat()}
+        with _lock:
+            lst = user_themes() + [t]
+            THEMES_FILE.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+        return jsonify(t), 201
+
+    @app.route("/api/albums/user-themes/<tid>", methods=["DELETE"])
+    def album_user_theme_delete(tid):
+        with _lock:
+            lst = [t for t in user_themes() if t.get("id") != tid]
+            THEMES_FILE.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+        return jsonify({"ok": True})
+
     @app.route("/api/albums/meta")
     def album_meta():
         return jsonify({"layouts": LAYOUTS, "formats": FORMATS, "themes": THEMES, "books": BOOKS,
@@ -410,7 +453,7 @@ def register(app, core):
                 a = json.loads(f.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            cover = next((it for pg in a.get("pages", []) for it in pg.get("items", []) if it.get("pid")), None)
+            cover = next((it for pg in a.get("pages", []) for it in pg.get("items") or [] if it and it.get("pid")), None)
             out.append({"id": a["id"], "name": a["name"], "project": a["project"], "theme": a.get("theme"),
                         "format": a.get("format"), "pages": len(a.get("pages", [])),
                         "updated": a.get("updated"), "cover": cover["pid"] if cover else None})
@@ -439,7 +482,7 @@ def register(app, core):
             return jsonify({"ok": True})
         if request.method == "PUT":
             b = request.json or {}
-            for k in ("name", "theme", "format", "pages", "style", "overlays", "bg"):
+            for k in ("name", "theme", "format", "pages", "style", "overlays", "bg", "utheme", "fonts"):
                 if k in b:
                     album[k] = b[k]
             with _lock:
@@ -470,6 +513,33 @@ def register(app, core):
         if not f.exists():
             abort(404)
         return core.send_file(str(f))
+
+    # ── editable templates: PowerPoint (Canva…), SVG, Photo Studio models ───
+    @app.route("/api/albums/<aid>/import-template", methods=["POST"])
+    def album_import_template(aid):
+        if not load(aid):
+            abort(404)
+        f = request.files.get("file")
+        ext = Path(f.filename or "").suffix.lower() if f else ""
+        parsers = {".pptx": template_import.parse_pptx, ".svg": template_import.parse_svg,
+                   ".psmodele": template_import.parse_model, ".json": template_import.parse_model}
+        if ext not in parsers:
+            return jsonify({"error": "Format non pris en charge : PowerPoint (.pptx), SVG ou modèle Photo Studio (.psmodele)"}), 400
+
+        def save_asset(data, aext):
+            name = uuid.uuid4().hex[:12] + (aext if aext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ttf", ".otf") else ".png")
+            (assets_dir(aid) / name).write_bytes(data)
+            return name
+        try:
+            res = parsers[ext](f.read(), save_asset)
+        except template_import.TemplateError as e:
+            return jsonify({"error": str(e)}), 400
+        except Exception as e:
+            print(f"[template] {f.filename}: {e!r}")
+            return jsonify({"error": "Ce modèle n'a pas pu être lu."}), 400
+        if res.get("aspect") and not res.get("format"):   # the book format closest to the template's pages
+            res["format"] = min(FORMATS, key=lambda k: abs(math.log(FORMATS[k]["w"] / FORMATS[k]["h"] / res["aspect"])))
+        return jsonify(res)
 
     # ── print files: the browser rasterises each page, we assemble them ───
     def export_dir(album):

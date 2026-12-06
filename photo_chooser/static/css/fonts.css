@@ -1,0 +1,64 @@
+/* Open-source fonts (SIL Open Font License 1.1) bundled with Photo Studio – latin subset. See static/fonts/LICENSES.md */
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/greatvibes-400.woff2) format("woff2"); }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/dancingscript-400.woff2) format("woff2"); }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/dancingscript-700.woff2) format("woff2"); }
+@font-face { font-family: "Pacifico"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/pacifico-400.woff2) format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/caveat-400.woff2) format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/caveat-700.woff2) format("woff2"); }
+@font-face { font-family: "Sacramento"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/sacramento-400.woff2) format("woff2"); }
+@font-face { font-family: "Satisfy"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/satisfy-400.woff2) format("woff2"); }
+@font-face { font-family: "Parisienne"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/parisienne-400.woff2) format("woff2"); }
+@font-face { font-family: "Allura"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/allura-400.woff2) format("woff2"); }
+@font-face { font-family: "Shadows Into Light"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/shadowsintolight-400.woff2) format("woff2"); }
+@font-face { font-family: "Amatic SC"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/amaticsc-400.woff2) format("woff2"); }
+@font-face { font-family: "Amatic SC"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/amaticsc-700.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/kalam-400.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/kalam-700.woff2) format("woff2"); }
+@font-face { font-family: "Permanent Marker"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/permanentmarker-400.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/playfairdisplay-400.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/playfairdisplay-700.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 900; font-display: swap; src: url(/static/fonts/playfairdisplay-900.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/cormorantgaramond-400.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(/static/fonts/cormorantgaramond-600.woff2) format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/cormorantgaramond-700.woff2) format("woff2"); }
+@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/dmserifdisplay-400.woff2) format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/librebaskerville-400.woff2) format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/librebaskerville-700.woff2) format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/lora-400.woff2) format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/lora-700.woff2) format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/cinzel-400.woff2) format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/cinzel-700.woff2) format("woff2"); }
+@font-face { font-family: "Abril Fatface"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/abrilfatface-400.woff2) format("woff2"); }
+@font-face { font-family: "Prata"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/prata-400.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 300; font-display: swap; src: url(/static/fonts/montserrat-300.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/montserrat-400.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url(/static/fonts/montserrat-600.woff2) format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: swap; src: url(/static/fonts/montserrat-800.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 300; font-display: swap; src: url(/static/fonts/poppins-300.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/poppins-400.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url(/static/fonts/poppins-600.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 800; font-display: swap; src: url(/static/fonts/poppins-800.woff2) format("woff2"); }
+@font-face { font-family: "Raleway"; font-style: normal; font-weight: 300; font-display: swap; src: url(/static/fonts/raleway-300.woff2) format("woff2"); }
+@font-face { font-family: "Raleway"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/raleway-400.woff2) format("woff2"); }
+@font-face { font-family: "Raleway"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/raleway-700.woff2) format("woff2"); }
+@font-face { font-family: "Josefin Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url(/static/fonts/josefinsans-300.woff2) format("woff2"); }
+@font-face { font-family: "Josefin Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/josefinsans-400.woff2) format("woff2"); }
+@font-face { font-family: "Josefin Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/josefinsans-700.woff2) format("woff2"); }
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/bebasneue-400.woff2) format("woff2"); }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/oswald-400.woff2) format("woff2"); }
+@font-face { font-family: "Oswald"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/oswald-700.woff2) format("woff2"); }
+@font-face { font-family: "Quicksand"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/quicksand-400.woff2) format("woff2"); }
+@font-face { font-family: "Quicksand"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/quicksand-700.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/nunito-400.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url(/static/fonts/nunito-800.woff2) format("woff2"); }
+@font-face { font-family: "League Spartan"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/leaguespartan-400.woff2) format("woff2"); }
+@font-face { font-family: "League Spartan"; font-style: normal; font-weight: 800; font-display: swap; src: url(/static/fonts/leaguespartan-800.woff2) format("woff2"); }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/anton-400.woff2) format("woff2"); }
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/fredoka-400.woff2) format("woff2"); }
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 700; font-display: swap; src: url(/static/fonts/fredoka-700.woff2) format("woff2"); }
+@font-face { font-family: "Righteous"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/righteous-400.woff2) format("woff2"); }
+@font-face { font-family: "Lobster"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/lobster-400.woff2) format("woff2"); }
+@font-face { font-family: "Bungee"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/bungee-400.woff2) format("woff2"); }
+@font-face { font-family: "Monoton"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/monoton-400.woff2) format("woff2"); }
+@font-face { font-family: "Special Elite"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/specialelite-400.woff2) format("woff2"); }
+@font-face { font-family: "Rubik Mono One"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/rubikmonoone-400.woff2) format("woff2"); }
